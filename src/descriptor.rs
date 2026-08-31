@@ -407,9 +407,11 @@ impl ClassCodes {
 fn descriptor_string(handle: ffi::FT_HANDLE, index: u8) -> Result<String> {
     let mut descriptor = ffi::FT_STRING_DESCRIPTOR::default();
     try_d3xx!(unsafe { ffi::FT_GetStringDescriptor(handle, index, addr_of_mut!(descriptor)) })?;
-    Ok(widestring::U16CStr::from_slice(&descriptor.szString)
-        .or(Err(D3xxError::OtherError))?
-        .to_string_lossy())
+    Ok(
+        widestring::U16CStr::from_slice(&descriptor.szString[0..descriptor.bLength as usize / 2])
+            .or(Err(D3xxError::OtherError))?
+            .to_string_lossy(),
+    )
 }
 
 #[cfg(test)]
