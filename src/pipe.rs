@@ -198,7 +198,7 @@ impl<'a> PipeIo<'a> {
     }
 }
 
-impl<'a> Write for PipeIo<'a> {
+impl Write for PipeIo<'_> {
     fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
         let res = ffi::util::write_pipe(self.handle, u8::from(self.id), buf);
         Ok(self.maybe_abort(res)?)
@@ -210,7 +210,7 @@ impl<'a> Write for PipeIo<'a> {
     }
 }
 
-impl<'a> Read for PipeIo<'a> {
+impl Read for PipeIo<'_> {
     fn read(&mut self, buf: &mut [u8]) -> std::io::Result<usize> {
         let res = ffi::util::read_pipe(self.handle, u8::from(self.id), buf);
         Ok(self.maybe_abort(res)?)

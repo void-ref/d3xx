@@ -96,7 +96,7 @@ impl Device {
                 ffi::FT_Create(
                     serial_cstr.as_ptr() as *mut c_void,
                     ffi::FT_OPEN_BY_SERIAL_NUMBER,
-                    &mut handle,
+                    &raw mut handle,
                 )
             })
             .and(Ok(handle))
@@ -202,7 +202,7 @@ impl Device {
     ///     .unwrap();
     /// ```
     #[must_use]
-    pub fn pipe(&self, id: Pipe) -> PipeIo {
+    pub fn pipe(&self, id: Pipe) -> PipeIo<'_> {
         PipeIo::new(self, id)
     }
 
@@ -222,7 +222,7 @@ impl Device {
     ///    .unwrap()
     /// ```
     #[must_use]
-    pub fn gpio(&self, pin: GpioPin) -> Gpio {
+    pub fn gpio(&self, pin: GpioPin) -> Gpio<'_> {
         Gpio::new(self, pin)
     }
 
