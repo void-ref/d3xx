@@ -142,7 +142,7 @@ impl From<D3xxError> for std::io::Error {
     /// This implementation is useful for functions which return [`io::Result<T>`](std::io::Result),
     /// such as the methods found in [`io::Write`](std::io::Write).
     fn from(value: D3xxError) -> Self {
-        Self::new(std::io::ErrorKind::Other, value)
+        Self::other(value)
     }
 }
 
